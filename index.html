@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Card · Developer Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">IDENTITY / DEVELOPER PROFILE</p>
+            <h1>Build your identity.</h1>
+            <p class="subtitle">Personal information first. Identity card next. Your coding profile after that.</p>
+        </div>
+        <div class="header-tools">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-icon">☾</span>
+                <span id="themeLabel">Dark</span>
+            </button>
+            <div class="step-indicator">
+                <span class="step active" id="step1">01</span><span class="line"></span>
+                <span class="step" id="step2">02</span><span class="line"></span>
+                <span class="step" id="step3">03</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- STEP 1 -->
+    <section class="panel" id="formPanel">
+        <div class="panel-title">
+            <div><span class="section-number">01</span><h2>Personal Information</h2></div>
+            <span class="required-note">* Required fields</span>
+        </div>
+
+        <form id="identityForm">
+            <div class="profile-upload">
+                <label for="profileInput" class="photo-picker">
+                    <div class="photo-preview" id="photoPreview"><span class="upload-plus">+</span><span>Upload Photo</span></div>
+                </label>
+                <div class="photo-copy">
+                    <h3>Profile Photo</h3>
+                    <p>Select your own photo. It will appear on the identity card and developer profile.</p>
+                    <label for="profileInput" class="choose-button">Choose Photo</label>
+                    <input id="profileInput" type="file" accept="image/*" hidden>
+                    <p class="file-name" id="fileName">No photo selected</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-label">Identity</div>
+                <div class="form-grid">
+                    <div class="field"><label for="firstName">First Name <b>*</b></label><input id="firstName" type="text" placeholder="Enter first name" required></div>
+                    <div class="field"><label for="lastName">Last Name <b>*</b></label><input id="lastName" type="text" placeholder="Enter last name" required></div>
+                    <div class="field"><label for="nationalId">National ID <b>*</b></label><input id="nationalId" type="text" inputmode="numeric" placeholder="Enter your national ID" required></div>
+                    <div class="field date-field">
+                        <label for="birthDateDisplay">Date of Birth <b>*</b></label>
+                        <div class="date-picker" id="datePicker">
+                            <button type="button" class="date-input-display" id="birthDateDisplay"><span id="birthDateText">Select date</span><svg class="calendar-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5H21" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3V6.5M16.5 3V6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                            <input type="hidden" id="birthDate" required>
+                            <div class="date-calendar" id="dateCalendar">
+                                <div class="calendar-header"><button type="button" class="cal-nav" id="prevMonth">‹</button><div class="calendar-title"><select id="calMonth"></select><select id="calYear"></select></div><button type="button" class="cal-nav" id="nextMonth">›</button></div>
+                                <div class="calendar-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                                <div class="calendar-days" id="calendarDays"></div>
+                                <div class="calendar-footer"><button type="button" class="cal-today" id="calToday">Today</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field"><label for="gender">Sex <b>*</b></label><select id="gender" required><option value="">Select sex</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+                    <div class="field"><label for="height">Height (cm) <b>*</b></label><input id="height" type="number" min="1" max="250" placeholder="e.g. 180" required></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-label">Location & Details</div>
+                <div class="form-grid">
+                    <div class="field"><label for="country">Country <b>*</b></label><select id="country" required><option value="">Select country</option></select></div>
+                    <div class="field"><label for="city">City <b>*</b></label><select id="city" required disabled><option value="">Select country first</option></select></div>
+                    <div class="field"><label for="eyeColor">Eye Color <b>*</b></label><select id="eyeColor" required><option value="">Select eye color</option><option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option><option>Black</option></select></div>
+                    <div class="field"><label for="occupation">Occupation</label><input id="occupation" type="text" placeholder="e.g. Frontend Developer"></div>
+                </div>
+            </div>
+
+            <!-- New UI-only developer skill section. Existing form fields/logic remain intact. -->
+            <div class="form-section skills-section">
+                <div class="section-heading-row">
+                    <div><div class="section-label">Developer Profile</div><p class="section-help">Set your level. The radar below is generated from these values and appears on your identity card.</p></div>
+                    <span class="skill-badge">SMART SKILLS</span>
+                </div>
+                <div class="skills-grid" id="skillsForm">
+                    <label class="skill-control"><span><b>Frontend</b><em id="frontendValue">80%</em></span><input type="range" id="skillFrontend" min="0" max="100" value="80"></label>
+                    <label class="skill-control"><span><b>Backend</b><em id="backendValue">55%</em></span><input type="range" id="skillBackend" min="0" max="100" value="55"></label>
+                    <label class="skill-control"><span><b>Python</b><em id="pythonValue">70%</em></span><input type="range" id="skillPython" min="0" max="100" value="70"></label>
+                    <label class="skill-control"><span><b>Java</b><em id="javaValue">45%</em></span><input type="range" id="skillJava" min="0" max="100" value="45"></label>
+                    <label class="skill-control"><span><b>JavaScript</b><em id="javascriptValue">78%</em></span><input type="range" id="skillJavascript" min="0" max="100" value="78"></label>
+                    <label class="skill-control"><span><b>HTML / CSS</b><em id="htmlcssValue">88%</em></span><input type="range" id="skillHtmlcss" min="0" max="100" value="88"></label>
+                    <label class="skill-control"><span><b>UI / UX</b><em id="uiuxValue">72%</em></span><input type="range" id="skillUiux" min="0" max="100" value="72"></label>
+                    <label class="skill-control"><span><b>Database</b><em id="databaseValue">48%</em></span><input type="range" id="skillDatabase" min="0" max="100" value="48"></label>
+                </div>
+                <div class="radar-preview-wrap"><div class="radar-caption"><span>LIVE PREVIEW</span><small>Drag the markers by changing the levels above.</small></div><div id="formRadar" class="radar-chart compact"></div></div>
+            </div>
+
+            <button class="primary-button" type="submit">CREATE IDENTITY CARD <span>→</span></button>
+        </form>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card-stage" id="cardStage">
+        <div class="stage-top"><span>02 / IDENTITY CARD</span></div>
+        <article class="identity-card" id="identityCard">
+            <div class="card-glow"></div><div class="micro-lines"></div>
+            <header class="card-header">
+                <div><p class="card-small-title">PERSONAL IDENTIFICATION</p><h2>IDENTITY CARD</h2></div>
+                <div class="card-number-wrap"><span>CARD NO.</span><strong id="cardNumber">ID-000000</strong></div>
+            </header>
+            <div class="card-content">
+                <div class="card-photo"><img id="cardPhoto" alt="Profile photo"><div class="photo-empty" id="cardPhotoEmpty">PHOTO</div></div>
+                <div class="card-info">
+                    <div class="card-field wide"><span>FULL NAME</span><strong id="cardFullName">—</strong></div>
+                    <div class="card-field"><span>NATIONAL ID</span><strong id="cardNationalId">—</strong></div>
+                    <div class="card-field"><span>DATE OF BIRTH</span><strong id="cardBirthDate">—</strong></div>
+                    <div class="card-field"><span>SEX</span><strong id="cardGender">—</strong></div>
+                    <div class="card-field"><span>HEIGHT</span><strong id="cardHeight">—</strong></div>
+                    <div class="card-field"><span>NATIONALITY</span><strong id="cardCountry">—</strong></div>
+                    <div class="card-field"><span>CITY</span><strong id="cardCity">—</strong></div>
+                    <div class="card-field"><span>EYES</span><strong id="cardEyes">—</strong></div>
+                    <div class="card-field"><span>OCCUPATION</span><strong id="cardOccupation">—</strong></div>
+                </div>
+            </div>
+            <div class="card-developer-row">
+                <div class="card-skill-copy"><span>DEVELOPER PROFILE</span><strong>PROGRAMMING LEVEL</strong><small>Frontend-focused skill map</small></div>
+                <div id="cardRadar" class="radar-chart card-radar"></div>
+            </div>
+            <footer class="card-footer">
+                <div class="fingerprint-block"><div class="fingerprint" id="fingerprint"></div><span>FINGERPRINT</span></div>
+                <div class="signature-block"><div class="signature" id="signature"></div><span>SIGNATURE</span></div>
+                <div class="verification"><span class="verification-dot"></span><span>PERSONAL CARD</span></div>
+            </footer>
+        </article>
+        <div class="card-actions">
+            <button class="ghost-button" id="editButtonBottom">← Edit</button>
+            <button class="ghost-button save-button" id="saveCardButton">↓ Save Card</button>
+            <button class="ghost-button smart-button" id="smartProfileButton">SMART PROFILE ✦</button>
+        </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="profile-stage" id="profileStage">
+        <div class="stage-top"><span>03 / DEVELOPER PROFILE</span></div>
+        <section class="developer-hero">
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <div class="story-typewriter" id="storyTypewriter" aria-live="polite">
+                    <div class="story-line" id="storyLine1" dir="ltr"></div>
+                </div>
+                <span class="story-caret" id="storyCaret"></span>
+            </div>
+        </section>
+
+        <section class="developer-profile-grid">
+            <article class="profile-about glass-card">
+                <div class="profile-photo-large"><img id="profileCardPhoto" alt="Profile photo"><div id="profilePhotoFallback">DEV</div></div>
+                <div class="about-copy"><span class="mini-label">ABOUT THE DEVELOPER</span><h3 id="profileName">Your Name</h3><p id="profileOccupation">Frontend Developer</p><div class="profile-meta"><span id="profileLocation">—</span><span id="profileNationality">—</span></div></div>
+            </article>
+
+            <article class="coding-image-card glass-card">
+                <div class="coding-image coding-laptop"><div class="laptop-screen"><div class="code-line w1"></div><div class="code-line w2"></div><div class="code-line w3"></div><div class="code-line w4"></div><div class="code-line w5"></div></div><div class="laptop-base"></div></div>
+                <div class="image-card-copy"><span class="mini-label">FRONTEND / BUILD</span><h3>Turning interfaces into experiences.</h3><p>UI systems, responsive layouts and clean interaction details.</p></div>
+            </article>
+
+            <article class="coding-image-card glass-card terminal-card">
+                <div class="terminal-window"><div class="terminal-top"><i></i><i></i><i></i><span>developer.sh</span></div><div class="terminal-body"><p>$ whoami</p><strong id="terminalName">developer</strong><p>$ stack</p><strong>HTML · CSS · JS · Python</strong><p>$ status</p><strong class="online">● building</strong></div></div>
+                <div class="image-card-copy"><span class="mini-label">CODE / PROCESS</span><h3>Build. Test. Refine.</h3><p>A compact snapshot of your technical identity.</p></div>
+            </article>
+
+            <article class="coding-image-card glass-card uiux-card">
+                <div class="design-canvas"><div class="design-window"><span></span><span></span><span></span><div class="design-title"></div><div class="design-row"><i></i><i></i><i></i></div><div class="design-button"></div></div><div class="design-cursor">✦</div></div>
+                <div class="image-card-copy"><span class="mini-label">UI / UX / DESIGN</span><h3>Design before the code.</h3><p>Wireframes, visual hierarchy and interactions that feel natural.</p></div>
+            </article>
+        </section>
+
+        <section class="portfolio-section">
+            <div class="section-heading-row portfolio-heading">
+                <div><span class="mini-label">SELECTED WORK</span><h3>Sample projects</h3><p class="section-help">A visual showcase built around frontend, UI and code.</p></div>
+                <span class="skill-badge">SCROLL TO EXPLORE</span>
+            </div>
+            <div class="portfolio-grid">
+                <article class="project-card">
+                    <div class="project-visual project-dashboard"><div class="visual-top"><i></i><i></i><i></i></div><div class="dashboard-layout"><div class="dashboard-side"></div><div class="dashboard-main"><b></b><span></span><span></span><div class="mini-chart"></div></div></div></div>
+                    <div class="project-info"><span>01 / FRONTEND</span><h4>Analytics Dashboard</h4><p>Responsive interface with a clean data-first layout.</p></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-visual project-browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content"><div class="browser-copy"><b></b><span></span><span></span><em></em></div><div class="browser-image"></div></div></div>
+                    <div class="project-info"><span>02 / UI DESIGN</span><h4>Creative Landing Page</h4><p>A bold visual system for a modern digital product.</p></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-visual project-code"><div class="code-window"><div class="code-head">&lt;/&gt; app.js</div><p><b>const</b> interface = {</p><p>&nbsp;&nbsp;motion: <i>true</i>,</p><p>&nbsp;&nbsp;responsive: <i>true</i>,</p><p>&nbsp;&nbsp;cleanCode: <i>true</i></p><p>};</p></div></div>
+                    <div class="project-info"><span>03 / DEVELOPMENT</span><h4>Frontend System</h4><p>Reusable components with motion and thoughtful details.</p></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-visual project-mobile"><div class="phone"><div class="phone-notch"></div><div class="phone-card"></div><div class="phone-lines"></div><div class="phone-lines short"></div></div></div>
+                    <div class="project-info"><span>04 / MOBILE</span><h4>Mobile Experience</h4><p>A compact app concept designed for touch-first use.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="programming-section glass-card">
+            <div class="skills-card-header"><div><span class="mini-label">SKILL MAP</span><h3>Programming profile</h3></div><span class="skill-badge">8 AXES</span></div>
+            <div class="programming-layout">
+                <div id="profileRadar" class="radar-chart large"></div>
+                <div class="skill-legend" id="skillLegend"></div>
+            </div>
+        </section>
+
+        <section class="social-section glass-card">
+            <div><span class="mini-label">FIND ME ONLINE</span><h3>Let's connect.</h3><p>Replace these placeholders with your real profile links.</p></div>
+            <div class="social-orbit" aria-label="Social links">
+                <a href="#" aria-label="GitHub" class="social-link github">GH</a>
+                <a href="#" aria-label="LinkedIn" class="social-link linkedin">in</a>
+                <a href="#" aria-label="Instagram" class="social-link instagram">ig</a>
+                <a href="#" aria-label="X" class="social-link x-social">X</a>
+                <a href="#" aria-label="Behance" class="social-link behance">Bē</a>
+                <div class="social-core">LINK<br>ME</div>
+            </div>
+        </section>
+
+        <div class="profile-actions">
+            <button class="ghost-button" id="backToCardButton">← Back to card</button>
+            <button class="primary-button small" id="profileNewCardButton">CREATE NEW CARD →</button>
+        </div>
+    </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
